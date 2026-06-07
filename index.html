@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cerberus Company — Официальные правила</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            transition: background 0.3s ease, color 0.2s ease;
+        }
+        /* ========== ОБЩИЕ СТИЛИ (не зависящие от темы) ========== */
+        .scp-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        /* Кнопка переключения тем */
+        .theme-switcher {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 0.4rem 0.8rem;
+            display: flex;
+            gap: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .theme-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.3rem 0.6rem;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .theme-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .theme-btn.active {
+            background: #d4af37;
+            color: #0a0c12;
+        }
+        .home-page, .rules-page {
+            transition: none;
+        }
+        .home-page {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        .org-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .org-name {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d4af37, #a76e2e, #5a2e1a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .org-name i { font-size: 2.8rem; color: #d4af37; }
+        .org-tagline {
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            display: inline-block;
+            padding-top: 0.5rem;
+        }
+        .servers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+        .server-card {
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+        }
+        .server-card:hover {
+            transform: translateY(-8px);
+        }
+        .server-card i { font-size: 2.8rem; margin-bottom: 0.8rem; }
+        .server-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .server-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        .server-card .desc { font-size: 0.9rem; margin-top: 0.8rem; }
+        .about-org {
+            text-align: center;
+            max-width: 700px;
+            margin: 2rem auto 0;
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 2rem;
+            border-top: 1px solid rgba(212,175,55,0.3);
+        }
+        .rules-page { display: none; }
+        .scp-rules-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            backdrop-filter: blur(4px);
+            border-radius: 1.25rem;
+            overflow: hidden;
+        }
+        .rules-sidebar {
+            flex: 1.2;
+            padding: 2rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .server-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        .clearance {
+            font-size: 0.7rem;
+            font-family: monospace;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            border-left: 2px solid;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+        .search-box {
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .categories-list {
+            list-style: none;
+            margin: 0 0 1rem 0;
+            flex-grow: 1;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .categories-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-family: monospace;
+            cursor: pointer;
+            padding: 0.4rem 0.6rem;
+            border-radius: 0.3rem;
+            transition: 0.1s;
+            border-left: 2px solid transparent;
+            word-break: break-word;
+        }
+        .categories-list li:hover {
+            transform: translateX(4px);
+        }
+        .categories-list li.active-cat {
+            background: rgba(0,0,0,0.2);
+        }
+        .no-results {
+            font-family: monospace;
+            font-size: 0.8rem;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        .back-home-btn {
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: monospace;
+            justify-content: center;
+            width: 100%;
+        }
+        .rules-content-area {
+            flex: 3;
+            padding: 2rem 2rem 2rem;
+        }
+        .rules-header {
+            border-bottom: 1px solid;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .rules-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+        .rules-header h2 i { margin-right: 0.5rem; }
+        /* Убрали отображение имени файла */
+        .single-rule-content {
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border-left: 4px solid;
+            line-height: 1.6;
+            font-size: 1rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .error-message {
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .rules-footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            font-family: monospace;
+            border-top: 1px solid;
+            padding-top: 1rem;
+        }
+        @media (max-width: 800px) {
+            .scp-rules-wrapper { flex-direction: column; }
+            .rules-sidebar { border-right: none; border-bottom: 2px solid; }
+            .categories-list { max-height: 250px; }
+            .theme-switcher { top: 0.5rem; right: 0.5rem; }
+        }
+
+        /* ========== ОБЩИЕ ТЕМЫ (фон, текстура) ========== */
+        body.theme-default {
+            background: #0a0c12;
+            color: #eef2ff;
+        }
+        body.theme-default .scp-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #0a0f1a, #030507);
+        }
+        body.theme-default .scp-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.25;
+        }
+        body.theme-default .server-card,
+        body.theme-default .scp-rules-wrapper,
+        body.theme-default .rules-sidebar,
+        body.theme-default .single-rule-content,
+        body.theme-default .error-message {
+            background: rgba(20, 22, 36, 0.8);
+        }
+        body.theme-default .rules-sidebar {
+            background: linear-gradient(135deg, rgba(10, 12, 20, 0.9), rgba(4, 5, 10, 0.95));
+        }
+        body.theme-paper {
+            background: #d6c8a8;
+            color: #3a2e25;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        body.theme-paper .scp-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #d6c8a8;
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 6px);
+        }
+        body.theme-paper .scp-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noisePaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noisePaper)' opacity='0.06'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        body.theme-paper .server-card,
+        body.theme-paper .scp-rules-wrapper,
+        body.theme-paper .single-rule-content,
+        body.theme-paper .error-message {
+            background: rgba(245, 240, 220, 0.85);
+            border: 1px solid #b87c4f;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+        }
+        body.theme-paper .rules-sidebar {
+            background: rgba(235, 225, 200, 0.9);
+        }
+        body.theme-paper .clearance,
+        body.theme-paper .search-box input {
+            background: #efe3c9;
+        }
+        body.theme-hacker {
+            background: #0a0f0a;
+            color: #00ff99;
+            font-family: 'Courier New', 'Fira Code', monospace;
+        }
+        body.theme-hacker .scp-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #0a1a0a, #030703);
+        }
+        body.theme-hacker .scp-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,255,100,0.03) 0px, rgba(0,255,100,0.03) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+        }
+        body.theme-hacker .server-card,
+        body.theme-hacker .scp-rules-wrapper,
+        body.theme-hacker .single-rule-content,
+        body.theme-hacker .error-message {
+            background: rgba(0, 20, 0, 0.85);
+            border: 1px solid #00ff99;
+            box-shadow: 0 0 5px #00ff99;
+        }
+        body.theme-hacker .rules-sidebar {
+            background: rgba(0, 15, 0, 0.9);
+        }
+        body.theme-hacker .clearance,
+        body.theme-hacker .search-box input {
+            background: #001a00;
+        }
+
+        /* ========== ЦВЕТА ДЛЯ КАЖДОГО СЕРВЕРА ========== */
+        .server-classic .rules-sidebar,
+        .server-classic .scp-rules-wrapper {
+            border-color: #e67e22;
+        }
+        .server-classic .rules-sidebar {
+            border-right: 2px solid #e67e22;
+        }
+        .server-classic .server-title {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .server-classic .clearance,
+        .server-classic .search-box input,
+        .server-classic .back-home-btn,
+        .server-classic .rules-header h2 i,
+        .server-classic .single-rule-content {
+            border-left-color: #e67e22;
+        }
+        .server-classic .back-home-btn {
+            border-color: #e67e22;
+            color: #e67e22;
+        }
+        .server-classic .back-home-btn:hover {
+            background: #e67e22;
+            color: #fff;
+        }
+        .server-classic .rules-header,
+        .server-classic .rules-footer {
+            border-color: #e67e22;
+        }
+        .server-classic .categories-list li.active-cat {
+            background: rgba(230, 126, 34, 0.3);
+            border-left-color: #e67e22;
+        }
+        .server-norules .rules-sidebar,
+        .server-norules .scp-rules-wrapper {
+            border-color: #2ecc71;
+        }
+        .server-norules .rules-sidebar {
+            border-right: 2px solid #2ecc71;
+        }
+        .server-norules .server-title {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .server-norules .clearance,
+        .server-norules .search-box input,
+        .server-norules .back-home-btn,
+        .server-norules .rules-header h2 i,
+        .server-norules .single-rule-content {
+            border-left-color: #2ecc71;
+        }
+        .server-norules .back-home-btn {
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+        .server-norules .back-home-btn:hover {
+            background: #2ecc71;
+            color: #fff;
+        }
+        .server-norules .rules-header,
+        .server-norules .rules-footer {
+            border-color: #2ecc71;
+        }
+        .server-norules .categories-list li.active-cat {
+            background: rgba(46, 204, 113, 0.3);
+            border-left-color: #2ecc71;
+        }
+        .server-mediumrp .rules-sidebar,
+        .server-mediumrp .scp-rules-wrapper {
+            border-color: #e74c3c;
+        }
+        .server-mediumrp .rules-sidebar {
+            border-right: 2px solid #e74c3c;
+        }
+        .server-mediumrp .server-title {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .server-mediumrp .clearance,
+        .server-mediumrp .search-box input,
+        .server-mediumrp .back-home-btn,
+        .server-mediumrp .rules-header h2 i,
+        .server-mediumrp .single-rule-content {
+            border-left-color: #e74c3c;
+        }
+        .server-mediumrp .back-home-btn {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        .server-mediumrp .back-home-btn:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .server-mediumrp .rules-header,
+        .server-mediumrp .rules-footer {
+            border-color: #e74c3c;
+        }
+        .server-mediumrp .categories-list li.active-cat {
+            background: rgba(231, 76, 60, 0.3);
+            border-left-color: #e74c3c;
+        }
+    </style>
+</head>
+<body class="theme-default">
+<div class="scp-bg"></div>
+
+<div class="theme-switcher">
+    <button class="theme-btn" data-theme="default" title="Стандарт SCP">📄</button>
+    <button class="theme-btn" data-theme="paper" title="Потрёпанные бумаги">📜</button>
+    <button class="theme-btn" data-theme="hacker" title="Хакерский терминал">💻</button>
+</div>
+
+<div id="homePage" class="home-page">
+    <div class="org-header">
+        <div class="org-name" id="homeLogo">
+            <i class="fas fa-dog"></i><span>CERBERUS COMPANY</span>
+        </div>
+        <div class="org-tagline">три головы — три уникальных мира</div>
+    </div>
+    <div class="servers-grid">
+        <div class="server-card" data-server="classic">
+            <i class="fas fa-crown"></i><h3>Classic</h3>
+            <div class="server-badge">✦ ванильный дух ✦</div>
+            <div class="desc">Самая обычная игра, без «вау», но удивит своими плагинами. Идеально для ностальгии и спокойной игры.</div>
+        </div>
+        <div class="server-card" data-server="norules">
+            <i class="fas fa-eye-slash"></i><h3>NO Rules</h3>
+            <div class="server-badge">⚡ мини-онлайн, макс плагины ⚡</div>
+            <div class="desc">Похож на Classic, но с меньшим онлайном и гигантским набором плагинов. Удивительные механики для ценителей.</div>
+        </div>
+        <div class="server-card" data-server="mediumrp">
+            <i class="fas fa-mask"></i><h3>Medium RP</h3>
+            <div class="server-badge">🎭 глубокий ролеплей 🎭</div>
+            <div class="desc">Множество ролей, сотни механик, огромный онлайн. Внимание: очень много правил! Прочтите хотя бы половину.</div>
+        </div>
+    </div>
+    <div class="about-org"><p><i class="fas fa-shield-alt"></i> Cerberus Company — это сообщество, объединяющее три разных подхода к игре. Выбери свой стиль, ознакомься с правилами и погрузись в уникальную атмосферу.</p></div>
+</div>
+
+<div id="rulesPage" class="rules-page">
+    <div class="scp-container">
+        <div class="scp-rules-wrapper" id="rulesWrapper">
+            <div class="rules-sidebar">
+                <div class="server-title" id="rulesServerName">Classic</div>
+                <div class="clearance"><i class="fas fa-key"></i> УРОВЕНЬ ДОСТУПА: 4/████</div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Поиск по категориям..." autocomplete="off">
+                </div>
+                <ul class="categories-list" id="categoriesList"></ul>
+                <div class="back-home-btn" id="backHomeBtn">
+                    <i class="fas fa-arrow-left"></i> ВЕРНУТЬСЯ
+                </div>
+            </div>
+            <div class="rules-content-area">
+                <div class="rules-header">
+                    <h2><i class="fas fa-gavel"></i> ПРАВИЛА ЗОНЫ</h2>
+                    <!-- Строка с именем файла удалена -->
+                </div>
+                <div id="singleRuleDisplay">
+                    <div class="error-message"><i class="fas fa-info-circle"></i> Выберите категорию правил слева</div>
+                </div>
+            </div>
+        </div>
+        <div class="rules-footer">
+            <i class="fas fa-shield-alt"></i> СОГЛАСНО ПРИКАЗУ ФОНДА №██-█, НАРУШЕНИЕ ПРАВИЛ ВЛЕЧЕТ ДИСЦИПЛИНАРНУЮ ОТВЕТСТВЕННОСТЬ
+        </div>
+    </div>
+</div>
+
+<script>
+    // Переключение общих тем
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    function setTheme(theme) {
+        document.body.classList.remove('theme-default', 'theme-paper', 'theme-hacker');
+        document.body.classList.add(`theme-${theme}`);
+        localStorage.setItem('cerberus_theme', theme);
+        themeBtns.forEach(btn => {
+            if (btn.dataset.theme === theme) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+    themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+    });
+    const savedTheme = localStorage.getItem('cerberus_theme');
+    if (savedTheme && ['default', 'paper', 'hacker'].includes(savedTheme)) setTheme(savedTheme);
+    else setTheme('default');
+
+    const servers = {
+        classic: { displayName: 'Classic', file: 'rules/classic.txt', fileName: 'classic.txt', colorClass: 'server-classic' },
+        norules: { displayName: 'NO Rules', file: 'rules/noroles.txt', fileName: 'norules.txt', colorClass: 'server-norules' },
+        mediumrp: { displayName: 'Medium RP', file: 'rules/mediumrp.txt', fileName: 'mediumrp.txt', colorClass: 'server-mediumrp' }
+    };
+    let currentServer = 'classic';
+    let categoriesData = {};
+    let allCategoryNames = [];
+
+    function applyServerColorClass(serverId) {
+        const wrapper = document.getElementById('rulesWrapper');
+        if (!wrapper) return;
+        wrapper.classList.remove('server-classic', 'server-norules', 'server-mediumrp');
+        wrapper.classList.add(servers[serverId].colorClass);
+    }
+
+    async function loadCategories(serverId) {
+        const server = servers[serverId];
+        if (!server) return;
+        document.getElementById('rulesServerName').textContent = server.displayName;
+        applyServerColorClass(serverId);
+
+        const categoriesList = document.getElementById('categoriesList');
+        const displayDiv = document.getElementById('singleRuleDisplay');
+        categoriesList.innerHTML = '';
+        displayDiv.innerHTML = '<div class="error-message"><i class="fas fa-spinner fa-pulse"></i> Загрузка правил...</div>';
+
+        try {
+            const response = await fetch(server.file);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const text = await response.text();
+            categoriesData = parseCategories(text);
+            allCategoryNames = Object.keys(categoriesData);
+            
+            if (allCategoryNames.length === 0) {
+                categoriesList.innerHTML = '<li style="color:#b43c32;">Нет категорий</li>';
+                displayDiv.innerHTML = '<div class="error-message">Файл правил пуст или имеет неверный формат.</div>';
+                return;
+            }
+            renderCategories(allCategoryNames);
+            if (allCategoryNames.length > 0) {
+                const firstCat = allCategoryNames[0];
+                const firstLi = categoriesList.querySelector('li');
+                if (firstLi) firstLi.classList.add('active-cat');
+                showRuleContent(firstCat);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        } catch (err) {
+            console.error(err);
+            displayDiv.innerHTML = '<div class="error-message">Ошибка загрузки файла правил. Убедитесь, что сервер запущен и файл существует.</div>';
+            categoriesList.innerHTML = '<li style="color:#b43c32;">Ошибка загрузки</li>';
+        }
+    }
+
+    function parseCategories(text) {
+        const lines = text.split(/\r?\n/);
+        const categories = {};
+        let currentTitle = null;
+        let currentContent = [];
+
+        for (let line of lines) {
+            let trimmed = line.trim();
+            if (trimmed.startsWith('#')) {
+                if (currentTitle !== null) {
+                    categories[currentTitle] = currentContent.join('\n').trim();
+                }
+                currentTitle = trimmed.replace(/^#+\s*/, '').trim();
+                currentContent = [];
+            } else {
+                if (currentTitle !== null && trimmed !== '') {
+                    currentContent.push(line);
+                }
+            }
+        }
+        if (currentTitle !== null) {
+            categories[currentTitle] = currentContent.join('\n').trim();
+        }
+        return categories;
+    }
+
+    function renderCategories(categoryNames) {
+        const categoriesList = document.getElementById('categoriesList');
+        categoriesList.innerHTML = '';
+        if (categoryNames.length === 0) {
+            categoriesList.innerHTML = '<div class="no-results">❌ Ничего не найдено</div>';
+            return;
+        }
+        for (let catName of categoryNames) {
+            const li = document.createElement('li');
+            li.textContent = catName;
+            li.dataset.category = catName;
+            li.addEventListener('click', () => {
+                document.querySelectorAll('#categoriesList li').forEach(l => l.classList.remove('active-cat'));
+                li.classList.add('active-cat');
+                showRuleContent(catName);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            categoriesList.appendChild(li);
+        }
+    }
+
+    function filterCategories(searchText) {
+        const lowerSearch = searchText.toLowerCase().trim();
+        if (lowerSearch === '') {
+            renderCategories(allCategoryNames);
+            return;
+        }
+        const filtered = allCategoryNames.filter(name => name.toLowerCase().includes(lowerSearch));
+        renderCategories(filtered);
+        if (filtered.length > 0) {
+            const firstFiltered = filtered[0];
+            const firstLi = document.querySelector('#categoriesList li');
+            if (firstLi) {
+                document.querySelectorAll('#categoriesList li').forEach(l => l.classList.remove('active-cat'));
+                firstLi.classList.add('active-cat');
+                showRuleContent(firstFiltered);
+            }
+        } else {
+            document.getElementById('singleRuleDisplay').innerHTML = '<div class="error-message">🔍 По вашему запросу ничего не найдено. Попробуйте изменить поиск.</div>';
+        }
+    }
+
+    function showRuleContent(categoryName) {
+        const displayDiv = document.getElementById('singleRuleDisplay');
+        const content = categoriesData[categoryName];
+        if (!content) {
+            displayDiv.innerHTML = '<div class="error-message">Правила для данной категории отсутствуют.</div>';
+            return;
+        }
+        const formatted = content
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\n/g, '<br>');
+        displayDiv.innerHTML = `<div class="single-rule-content">${formatted}</div>`;
+    }
+
+    function showHome() {
+        document.getElementById('homePage').style.display = 'block';
+        document.getElementById('rulesPage').style.display = 'none';
+    }
+    function showRules(serverId) {
+        currentServer = serverId;
+        loadCategories(serverId);
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('rulesPage').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+    }
+
+    document.querySelectorAll('.server-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const server = card.dataset.server;
+            if (server && servers[server]) showRules(server);
+        });
+    });
+    document.getElementById('backHomeBtn').addEventListener('click', showHome);
+    document.getElementById('homeLogo')?.addEventListener('click', showHome);
+    document.getElementById('rulesServerName').addEventListener('click', showHome);
+
+    let searchTimeout;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            filterCategories(e.target.value);
+        }, 200);
+    });
+    showHome();
+</script>
+</body>
+</html>
